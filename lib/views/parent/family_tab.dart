@@ -9,6 +9,7 @@ import '../../widgets/characters.dart';
 import '../../widgets/parent_widgets.dart';
 import '../onboarding/onboarding_view.dart';
 import 'account_views.dart';
+import 'more_apps.dart';
 
 /// Children on this device, cloud backup and the account.
 class FamilyTab extends StatefulWidget {
@@ -387,6 +388,33 @@ class _FamilyTabState extends State<FamilyTab> {
                 icon: const Icon(Icons.delete_forever_rounded),
                 label: const Text('Delete account and all data'),
               ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+        PanelCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SectionTitle('Rate and more apps', icon: Icons.star_rounded),
+              ListTile(
+                key: const ValueKey('rate-app'),
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.star_rate_rounded, color: ES.turquoise),
+                title: const Text('Rate this app on Google Play', style: TextStyle(fontWeight: FontWeight.w700)),
+                trailing: const Icon(Icons.open_in_new_rounded),
+                onTap: () => openLink(context, playLink(ownPackage)),
+              ),
+              const SizedBox(height: 6),
+              const Text('More from HomiLabs', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+              const Hint('Free, ad-free apps for children. Links open Google Play.'),
+              for (final app in moreApps)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(app.name),
+                  trailing: const Icon(Icons.open_in_new_rounded),
+                  onTap: () => openLink(context, playLink(app.package)),
+                ),
             ],
           ),
         ),
