@@ -146,3 +146,14 @@ New: My Steps! A gentle learning path of 7 chapters and 21 short lessons, from "
 • Fix: cloud backup now saves Animal Friends, Echo Turns and Pitch Slide sessions.
 </en-US>
 ```
+
+v1.3.0 (versionCode 5):
+```
+<en-US>
+A fresh new look!
+• New app icon: Milo the bear, ready to make a sound.
+• Soft painted night scenes behind the home screen, My Steps and Animal Friends. Calm mode keeps every screen plain.
+</en-US>
+```
+
+Store listing for v1.3: upload the new `store-assets/icon-512.png` and `store-assets/feature-graphic-1024x500.png` (Main store listing → Graphics). The phone screenshots are unchanged.

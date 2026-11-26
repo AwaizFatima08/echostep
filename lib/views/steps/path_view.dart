@@ -47,6 +47,7 @@ class _PathViewState extends State<PathView> {
       body: Backdrop(
         calm: c.settings.calmMode,
         top: const Color(0xFF22304A),
+        scene: Scenes.steps,
         child: SafeArea(
           child: Column(
             children: [

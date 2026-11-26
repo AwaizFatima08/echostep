@@ -128,6 +128,7 @@ class _HubViewState extends State<HubView> {
     return Scaffold(
       body: Backdrop(
         calm: c.settings.calmMode,
+        scene: Scenes.hub,
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),

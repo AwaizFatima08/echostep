@@ -250,10 +250,15 @@ class Backdrop extends StatefulWidget {
     this.calm = false,
     this.top = ES.canvas,
     this.bottom = ES.canvasDeep,
+    this.scene,
   });
   final Widget child;
   final bool calm;
   final Color top, bottom;
+
+  /// Optional painted scene (an `assets/images/` path), shown faintly under
+  /// the stars. Calm mode leaves it out so the screen stays plain.
+  final String? scene;
 
   @override
   State<Backdrop> createState() => _BackdropState();
@@ -287,6 +292,14 @@ class _BackdropState extends State<Backdrop> with SingleTickerProviderStateMixin
       child: Stack(
         fit: StackFit.expand,
         children: [
+          if (widget.scene != null && !widget.calm)
+            IgnorePointer(
+              child: Opacity(
+                key: const ValueKey('backdrop-scene'),
+                opacity: 0.35,
+                child: Image.asset(widget.scene!, fit: BoxFit.cover, alignment: Alignment.bottomCenter),
+              ),
+            ),
           IgnorePointer(
             child: RepaintBoundary(child: CustomPaint(painter: _StarsPainter(_t))),
           ),

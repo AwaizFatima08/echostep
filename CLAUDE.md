@@ -19,6 +19,7 @@ v1.0.0 and v1.1.0 are live on Google Play (developer name HomiLabs; listing "Ech
 - 2026-11-04: Firestore rules fixed and deployed: v1.1 session modes (`animals`, `turns`, `pitch`) were being rejected (their sessions never backed up, and a rejected session failed its whole upload batch). Rules now also accept `word` and `lessons_done`.
 - 2026-11-04: v1.2 landing page (Play badge, My Steps features) live on Hostinger (`echosteps.homilabs.org` site in hPanel, not the homilabs.org `public_html`) and Firebase Hosting. v1.2 AAB: `releases/v1.2.0-3/` (Play upload by Homi).
 - **v1.2.1 (versionCode 4, 2026-11-23):** "Rate and more apps" card on the Parent Zone's "Family & account" tab (behind the existing parent gate): Rate this app + More from HomiLabs (SafeScape, Sound Painter, Rhythm Workshop; tagged Play links). No review prompt, no new permissions. AAB in `/mnt/storage/projects/play-uploads/2026-11-23-kids/08-echosteps/`.
+- **v1.3.0 (versionCode 5, 2026-11-26):** graphics upgrade with homidev Z-Image art (approved by Homi, `assets/ASSET-REGISTER.md`): new launcher/Play icon (`scripts/make_icons.py` from `assets/icons/`, paints out a corner mark; adaptive foreground is the opaque art, background `#262D61`), faint painted scenes via `Backdrop(scene: Scenes.…)` on hub, My Steps and Animal Friends (`lib/core/theme.dart` `Scenes`; hidden in calm mode), and a new feature graphic on scene 05. The Safari scene was rejected (faces in trees), so Safari stays plain. AAB: `releases/v1.3.0-5/`.
 - Artifacts: `releases/v1.<n>.0-<code>/` (AAB, APK, SHA256SUMS); gitignored, in the local and Drive backups.
 - Next version: bump `version:` in pubspec.yaml **and** `appVersion` in `lib/core/version.dart`. Real-voice feedback from testers is still the top input (see `docs/testing.md`).
 
@@ -32,10 +33,10 @@ v1.0.0 and v1.1.0 are live on Google Play (developer name HomiLabs; listing "Ech
 - `website/`: landing page, privacy policy (with the account-deletion section, `#delete-account`) and terms. Hosted at https://echosteps.homilabs.org (Hostinger: upload manually, incl. `.htaccess`) and mirrored by Firebase Hosting at https://echosteps-homilabs.web.app (the app's in-app link). Update both after edits. Contact: homilabs.smc@gmail.com.
 
 ## Commands
-- Tests: `flutter test` (host, 104, incl. all 21 lessons played through). Rules: `cd firebase/rules-test && npm install && JAVA_HOME=~/jdks/jdk-21.0.12.1+1 firebase emulators:exec --only firestore "npm test" --project demo-echosteps`.
+- Tests: `flutter test` (host, 109, incl. all 21 lessons played through). Rules: `cd firebase/rules-test && npm install && JAVA_HOME=~/jdks/jdk-21.0.12.1+1 firebase emulators:exec --only firestore "npm test" --project demo-echosteps`.
 - On-device: see `docs/testing.md` (build the test APK first, then `flutter drive --use-application-binary`).
 - Emulator/demo without a mic: `--dart-define=ES_SYNTH_VOICE=true`.
-- Graphics: `flutter test tool/make_graphics_test.dart` (icons, Play icon, feature graphic). Pictures: `python3 scripts/fetch_aac_pictures.py`. SFX: `python3 scripts/make_sfx.py`.
+- Graphics: `python3 scripts/make_icons.py` (launcher + Play icon from the approved art), `flutter test tool/make_graphics_test.dart` (feature graphic). Registered homidev files in `assets/` are never edited. Pictures: `python3 scripts/fetch_aac_pictures.py`. SFX: `python3 scripts/make_sfx.py`.
 - Release: `flutter build appbundle --release` (signs via `android/key.properties` → `.secrets/echosteps-upload.keystore`).
 - Deploy Firebase: `firebase deploy --only firestore:rules,auth,hosting --project echosteps-homilabs` (hosting serves `website/`).
 - Backup: `bash scripts/backup.sh` (commit first; the GitHub layer refuses untracked/uncommitted files).

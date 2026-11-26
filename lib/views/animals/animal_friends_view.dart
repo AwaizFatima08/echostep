@@ -171,6 +171,7 @@ class _AnimalFriendsViewState extends ListeningState<AnimalFriendsView> {
       body: Backdrop(
         calm: calm,
         top: const Color(0xFF1F3A2A),
+        scene: Scenes.animals,
         child: SafeArea(
           child: LayoutBuilder(
             builder: (context, box) {

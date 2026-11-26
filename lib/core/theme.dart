@@ -118,3 +118,11 @@ abstract final class ES {
     );
   }
 }
+
+/// Painted backdrop scenes made on homidev (see assets/ASSET-REGISTER.md),
+/// shown faintly behind a screen by `Backdrop(scene: ...)`.
+abstract final class Scenes {
+  static const hub = 'assets/images/20261126-1452-echostep-image-01_raw.png';
+  static const steps = 'assets/images/20261126-1452-echostep-image-03_raw.png';
+  static const animals = 'assets/images/20261126-1452-echostep-image-04_raw.png';
+}
